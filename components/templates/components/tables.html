@@ -1,0 +1,160 @@
+{% comment %}
+Table Component Templates
+Supports: Base Table, Data Table, Sortable Table
+{% endcomment %}
+
+<div id="{{ table_id }}" 
+     class="flex flex-col {{ css_classes }}"
+     role="region"
+     aria-label="Data table">
+    
+    {% if is_data_table and show_search %}
+    {# Search bar #}
+    <div class="mb-4">
+        <div class="relative">
+            <input type="text"
+                   name="search"
+                   value="{{ search_query }}"
+                   placeholder="Search..."
+                   hx-get="{{ filter_url }}"
+                   hx-trigger="keyup changed delay:300ms"
+                   hx-target="#{{ table_id }}"
+                   hx-swap="outerHTML"
+                   hx-include="[name='page'], [name='sort_by'], [name='sort_direction']"
+                   class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6"
+                   aria-label="Search table">
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                <svg class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                </svg>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    {# Table #}
+    <div class="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+        <table class="min-w-full divide-y divide-gray-300">
+            {% if show_header %}
+            <thead class="bg-gray-50">
+                <tr>
+                    {% for column in columns %}
+                    <th scope="col" 
+                        class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 {{ column.css_classes }}"
+                        {% if column.width %}style="width: {{ column.width }}"{% endif %}>
+                        
+                        {% if is_sortable_table and column.sortable %}
+                        <button type="button"
+                                hx-get="{{ sort_url }}"
+                                hx-vals='{"sort_by": "{{ column.name }}", "sort_direction": "{% if sort_by == column.name and sort_direction == "asc" %}desc{% else %}asc{% endif %}"}'
+                                hx-target="#{{ table_id }}"
+                                hx-swap="outerHTML"
+                                hx-include="[name='search'], [name='page']"
+                                class="group inline-flex hover:bg-gray-100 px-2 py-1 rounded"
+                                aria-label="Sort by {{ column.label }}">
+                            {{ column.label }}
+                            <span class="ml-2 flex-none rounded text-gray-400 group-hover:visible group-focus:visible">
+                                {% if sort_by == column.name %}
+                                    {% if sort_direction == "asc" %}
+                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 01-1.06-.02L10 8.832 6.29 12.77a.75.75 0 11-1.08-1.04l4.25-4.5a.75.75 0 011.08 0l4.25 4.5a.75.75 0 01-.02 1.06z" clip-rule="evenodd" />
+                                    </svg>
+                                    {% else %}
+                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                    </svg>
+                                    {% endif %}
+                                {% else %}
+                                <svg class="invisible h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path d="M10 3a.75.75 0 01.55.24l3.25 3.5a.75.75 0 11-1.1 1.02L10 4.852 7.3 7.76a.75.75 0 01-1.1-1.02l3.25-3.5A.75.75 0 0110 3zm-3.76 9.2a.75.75 0 011.06.04l2.7 2.908 2.7-2.908a.75.75 0 111.1 1.02l-3.25 3.5a.75.75 0 01-1.1 0l-3.25-3.5a.75.75 0 01.04-1.06z" />
+                                </svg>
+                                {% endif %}
+                            </span>
+                        </button>
+                        {% else %}
+                        {{ column.label }}
+                        {% endif %}
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            {% endif %}
+            
+            <tbody class="divide-y divide-gray-200 bg-white">
+                {% if rows %}
+                    {% for row in rows %}
+                    <tr class="hover:bg-gray-50 {{ row_css_classes }}">
+                        {% for cell in row.cells %}
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900 {{ cell.column.css_classes }}">
+                            {{ cell.value }}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="{{ columns|length }}" 
+                            class="px-3 py-8 text-center text-sm text-gray-500">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                            </svg>
+                            <p class="mt-2">{{ empty_message }}</p>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if is_data_table and show_pagination and total_pages > 1 %}
+    {# Pagination #}
+    <nav class="flex items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6 mt-4"
+         aria-label="Pagination">
+        <div class="hidden sm:block">
+            <p class="text-sm text-gray-700">
+                Showing
+                <span class="font-medium">{{ page|add:"-1"|multiply:per_page|add:"1" }}</span>
+                to
+                <span class="font-medium">{% if page < total_pages %}{{ page|multiply:per_page }}{% else %}{{ total_count }}{% endif %}</span>
+                of
+                <span class="font-medium">{{ total_count }}</span>
+                results
+            </p>
+        </div>
+        
+        <div class="flex flex-1 justify-between sm:justify-end gap-2">
+            {% if has_previous %}
+            <button type="button"
+                    hx-get="{{ filter_url }}"
+                    hx-vals='{"page": {{ previous_page }}}'
+                    hx-target="#{{ table_id }}"
+                    hx-swap="outerHTML"
+                    hx-include="[name='search'], [name='sort_by'], [name='sort_direction']"
+                    class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-offset-0">
+                Previous
+            </button>
+            {% else %}
+            <span class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-400 ring-1 ring-inset ring-gray-300 opacity-50 cursor-not-allowed">
+                Previous
+            </span>
+            {% endif %}
+            
+            {% if has_next %}
+            <button type="button"
+                    hx-get="{{ filter_url }}"
+                    hx-vals='{"page": {{ next_page }}}'
+                    hx-target="#{{ table_id }}"
+                    hx-swap="outerHTML"
+                    hx-include="[name='search'], [name='sort_by'], [name='sort_direction']"
+                    class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-offset-0">
+                Next
+            </button>
+            {% else %}
+            <span class="relative inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-400 ring-1 ring-inset ring-gray-300 opacity-50 cursor-not-allowed">
+                Next
+            </span>
+            {% endif %}
+        </div>
+    </nav>
+    {% endif %}
+</div>

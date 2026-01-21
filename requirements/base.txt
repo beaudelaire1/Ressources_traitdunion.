@@ -1,0 +1,55 @@
+# Core Django & Python
+Django>=4.2,<5.0
+python-decouple>=3.8
+psycopg2-binary>=2.9.9
+pillow>=10.1.0
+
+# API
+djangorestframework>=3.14.0
+django-filter>=23.5
+django-cors-headers>=4.3.1
+
+# Authentication
+django-allauth>=0.58.2
+PyJWT>=2.8.0
+python-social-auth>=0.3.6
+
+# Forms & Validation
+django-crispy-forms>=2.1
+crispy-bootstrap5>=2.0.0
+
+# Storage & Media
+cloudinary>=1.36.0
+django-storages>=1.14.2
+boto3>=1.34.0
+
+# Caching & Tasks
+redis>=5.0.1
+celery>=5.3.4
+django-redis>=5.4.0
+flower>=2.0.1
+
+# Payments
+stripe>=7.8.0
+
+# Email
+sendgrid>=6.11.0
+
+# Utilities
+python-slugify>=8.0.1
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# i18n
+django-modeltranslation>=0.18.11
+babel>=2.14.0
+
+# Security
+django-ratelimit>=4.1.0
+cryptography>=41.0.7
+
+# Monitoring & Logging
+sentry-sdk>=1.39.1
+
+# Database
+dj-database-url>=2.1.0

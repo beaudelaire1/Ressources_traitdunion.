@@ -1,0 +1,21 @@
+# Authentication Module Requirements
+# Django 4.2+ compatible
+
+# Core Django (required)
+Django>=4.2,<5.0
+
+# Django REST Framework (optional, for DRF permissions)
+djangorestframework>=3.14.0
+
+# OAuth2 Social Authentication
+requests>=2.31.0
+
+# TOTP Two-Factor Authentication
+pyotp>=2.9.0
+qrcode[pil]>=7.4.0
+
+# SMS Two-Factor Authentication (via Twilio)
+twilio>=8.10.0
+
+# Additional dependencies
+Pillow>=10.0.0  # For QR code generation

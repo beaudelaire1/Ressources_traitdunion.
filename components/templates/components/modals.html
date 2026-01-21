@@ -1,0 +1,226 @@
+{% comment %}
+Modal Component Templates
+Supports: Base Modal, Confirm Modal, Form Modal
+{% endcomment %}
+
+{% if is_confirm_modal %}
+{# Confirm Modal #}
+<div id="{{ modal_id }}" 
+     class="fixed inset-0 z-50 overflow-y-auto fade-in"
+     aria-labelledby="modal-title" 
+     role="dialog" 
+     aria-modal="true"
+     x-data="{ open: true }"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0">
+    
+    {% if backdrop %}
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+         aria-hidden="true"
+         @click="{% if closeable %}open = false{% endif %}"></div>
+    {% endif %}
+    
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full {{ size_class }} {{ css_classes }}"
+             x-show="open"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+             x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
+            
+            <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    {% if danger %}
+                    <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                        <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                    </div>
+                    {% endif %}
+                    <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left flex-1">
+                        <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">
+                            {{ title }}
+                        </h3>
+                        <div class="mt-2">
+                            <div class="text-sm text-gray-500">
+                                {{ content }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 gap-2">
+                <button type="button"
+                        hx-{{ confirm_method|lower }}="{{ confirm_url }}"
+                        hx-target="#{{ modal_id }}"
+                        hx-swap="{{ hx_swap }}"
+                        class="inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto {% if danger %}bg-red-600 hover:bg-red-500{% else %}bg-blue-600 hover:bg-blue-500{% endif %} focus:outline-none focus:ring-2 focus:ring-offset-2 {% if danger %}focus:ring-red-500{% else %}focus:ring-blue-500{% endif %}">
+                    {{ confirm_text }}
+                </button>
+                <button type="button"
+                        @click="open = false"
+                        class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto">
+                    {{ cancel_text }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% elif is_form_modal %}
+{# Form Modal #}
+<div id="{{ modal_id }}" 
+     class="fixed inset-0 z-50 overflow-y-auto fade-in"
+     aria-labelledby="modal-title" 
+     role="dialog" 
+     aria-modal="true"
+     x-data="{ open: true }"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0">
+    
+    {% if backdrop %}
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+         aria-hidden="true"
+         @click="{% if closeable %}open = false{% endif %}"></div>
+    {% endif %}
+    
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full {{ size_class }} sm:p-6 {{ css_classes }}"
+             x-show="open"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+             x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
+            
+            {% if closeable %}
+            <div class="absolute right-0 top-0 pr-4 pt-4">
+                <button type="button" 
+                        @click="open = false"
+                        class="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        aria-label="Close">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            {% endif %}
+            
+            <div>
+                <h3 class="text-lg font-semibold leading-6 text-gray-900 mb-4" id="modal-title">
+                    {{ title }}
+                </h3>
+                
+                <form hx-{{ form_method|lower }}="{{ form_action }}"
+                      hx-target="#{{ modal_id }}"
+                      hx-swap="{{ hx_swap }}"
+                      class="{{ form_css_classes }}">
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+                    
+                    <div class="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
+                        <button type="submit"
+                                class="inline-flex w-full justify-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:col-start-2">
+                            {{ submit_text }}
+                        </button>
+                        {% if closeable %}
+                        <button type="button"
+                                @click="open = false"
+                                class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:col-start-1 sm:mt-0">
+                            Cancel
+                        </button>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+{# Base Modal #}
+<div id="{{ modal_id }}" 
+     class="fixed inset-0 z-50 overflow-y-auto fade-in"
+     aria-labelledby="modal-title" 
+     role="dialog" 
+     aria-modal="true"
+     x-data="{ open: true }"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0">
+    
+    {% if backdrop %}
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+         aria-hidden="true"
+         @click="{% if closeable %}open = false{% endif %}"></div>
+    {% endif %}
+    
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full {{ size_class }} sm:p-6 {{ css_classes }}"
+             x-show="open"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+             x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
+            
+            {% if closeable %}
+            <div class="absolute right-0 top-0 pr-4 pt-4">
+                <button type="button" 
+                        @click="open = false"
+                        class="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        aria-label="Close">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            {% endif %}
+            
+            <div>
+                <h3 class="text-lg font-semibold leading-6 text-gray-900 mb-4" id="modal-title">
+                    {{ title }}
+                </h3>
+                
+                <div class="mt-2">
+                    {{ content }}
+                </div>
+            </div>
+            
+            {% if show_footer %}
+            <div class="mt-5 sm:mt-6">
+                {% if footer_content %}
+                    {{ footer_content }}
+                {% else %}
+                    <button type="button"
+                            @click="open = false"
+                            class="inline-flex w-full justify-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        Close
+                    </button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}

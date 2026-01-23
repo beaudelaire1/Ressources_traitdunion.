@@ -18,6 +18,10 @@ utils/
 │   ├── __init__.py
 │   ├── string_helpers.py          # String manipulation helpers
 │   └── file_helpers.py            # File handling helpers
+├── email/
+│   ├── __init__.py
+│   ├── backends.py                # Email sending via Brevo API
+│   └── README.md                  # Email module documentation
 └── exceptions/
     ├── __init__.py
     └── custom_exceptions.py       # Custom exception classes
@@ -250,6 +254,28 @@ except FileProcessingException as e:
 - **ResourceNotFoundException**: Missing resources
 - **DuplicateResourceException**: Unique constraint violations
 - **ExternalServiceException**: Third-party service errors
+
+### Email Service (`utils.email`)
+
+- **Brevo Integration**: Send emails via Brevo (ex-Sendinblue) API
+- **Transactional Emails**: Reliable email delivery with tracking
+- **Template Support**: Django templates and Brevo templates
+- **Attachments**: Support for PDF, images, and other files
+- **Fallback**: Django EmailMessage fallback if Brevo not configured
+- **Development Mode**: Console output in DEBUG mode
+
+For detailed documentation, see [Email Module README](email/README.md)
+
+Quick example:
+```python
+from ressources_traitdunion.utils.email import send_transactional_email
+
+result = send_transactional_email(
+    to_email='client@example.com',
+    subject='Welcome!',
+    html_content='<h1>Hello World</h1>',
+)
+```
 
 ## 🔧 Requirements
 

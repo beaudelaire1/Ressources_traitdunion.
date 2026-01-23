@@ -169,7 +169,7 @@ class ArticleListView(HTMXResponseMixin, HTMXListView):
 ### Intégrations
 - **Stripe**: Paiements et abonnements
 - **Cloudinary**: Upload et transformation d'images
-- **Email**: Service asynchrone avec templates
+- **Email**: Service Brevo (ex-Sendinblue) avec templates prédéfinis
 - **Analytics**: Google Analytics, Mixpanel
 
 ## 🛠️ Développement
